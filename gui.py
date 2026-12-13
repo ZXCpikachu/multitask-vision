@@ -5,8 +5,7 @@ from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import (QApplication,QCheckBox,QWidget,QLabel,QLineEdit,QPushButton,QComboBox,
                                QDoubleSpinBox,QHBoxLayout,QVBoxLayout,QFileDialog,QFormLayout,
                                QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView)
-from video import stream
-from src.utils import NAMES
+from src.categories import NAMES
 
 
 class Worker(QThread):
@@ -31,6 +30,9 @@ class Worker(QThread):
 
     def run(self):
         try:
+            from video import stream
+            if self.isInterruptionRequested():
+                return
             stream(*self.args,speed=lambda:self.speed,deduplicate=self.deduplicate,threshold=lambda:self.score,callback=self.send,
                    stopped=self.isInterruptionRequested,logs=self.logs)
         except Exception as e:
@@ -154,6 +156,10 @@ class Window(QWidget):
             self.worker.speed = self.speed.currentData()
 
     def begin(self):
+        if not self.source.text().strip():
+            self.status.setText('Выберите видео через «…» или введите номер камеры, например 0.')
+            self.source.setFocus()
+            return
         self.worker = Worker(self.source.text(),'ssdlite' if self.mode.currentIndex() else self.weights.text(),self.backend.currentText(),
                              self.output.text(),self.score.value(),self.clean.isChecked())
         self.change_speed()
@@ -216,6 +222,9 @@ if __name__ == '__main__':
     window.score.setValue(args.threshold)
     window.source.setText(args.source)
     window.show()
+    window.raise_()
+    window.activateWindow()
+    print('MultiTask Vision: window ready',flush=True)
     sys.exit(app.exec())
 
 
