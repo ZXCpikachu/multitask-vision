@@ -1,0 +1,70 @@
+[
+  {
+    "image_id": 0,
+    "file": "train2017/0.jpg",
+    "annotations": [],
+    "other": 0
+  },
+  {
+    "image_id": 5,
+    "file": "train2017/5.jpg",
+    "annotations": [
+      {
+        "box": [
+          40,
+          166,
+          108,
+          250
+        ],
+        "labels": 0,
+        "ids": 50,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          159,
+          198,
+          227,
+          282
+        ],
+        "labels": 1,
+        "ids": 51,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          278,
+          181,
+          346,
+          265
+        ],
+        "labels": 2,
+        "ids": 52,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          397,
+          133,
+          465,
+          217
+        ],
+        "labels": 3,
+        "ids": 53,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          516,
+          96,
+          584,
+          180
+        ],
+        "labels": 4,
+        "ids": 54,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  }
+]

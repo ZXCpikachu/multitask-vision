@@ -1,0 +1,250 @@
+[
+  {
+    "image_id": 3,
+    "file": "train2017/3.jpg",
+    "annotations": [
+      {
+        "box": [
+          38,
+          158,
+          106,
+          242
+        ],
+        "labels": 0,
+        "ids": 30,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          157,
+          196,
+          225,
+          280
+        ],
+        "labels": 1,
+        "ids": 31,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          276,
+          187,
+          344,
+          271
+        ],
+        "labels": 2,
+        "ids": 32,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          395,
+          141,
+          463,
+          225
+        ],
+        "labels": 3,
+        "ids": 33,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          514,
+          99,
+          582,
+          183
+        ],
+        "labels": 4,
+        "ids": 34,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  },
+  {
+    "image_id": 1,
+    "file": "train2017/1.jpg",
+    "annotations": [
+      {
+        "box": [
+          36,
+          150,
+          104,
+          234
+        ],
+        "labels": 0,
+        "ids": 10,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          155,
+          192,
+          223,
+          276
+        ],
+        "labels": 1,
+        "ids": 11,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          274,
+          192,
+          342,
+          276
+        ],
+        "labels": 2,
+        "ids": 12,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          393,
+          149,
+          461,
+          233
+        ],
+        "labels": 3,
+        "ids": 13,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          512,
+          104,
+          580,
+          188
+        ],
+        "labels": 4,
+        "ids": 14,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  },
+  {
+    "image_id": 2,
+    "file": "train2017/2.jpg",
+    "annotations": [
+      {
+        "box": [
+          37,
+          154,
+          105,
+          238
+        ],
+        "labels": 0,
+        "ids": 20,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          156,
+          194,
+          224,
+          278
+        ],
+        "labels": 1,
+        "ids": 21,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          275,
+          190,
+          343,
+          274
+        ],
+        "labels": 2,
+        "ids": 22,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          394,
+          146,
+          462,
+          230
+        ],
+        "labels": 3,
+        "ids": 23,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          513,
+          101,
+          581,
+          185
+        ],
+        "labels": 4,
+        "ids": 24,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  },
+  {
+    "image_id": 4,
+    "file": "train2017/4.jpg",
+    "annotations": [
+      {
+        "box": [
+          39,
+          162,
+          107,
+          246
+        ],
+        "labels": 0,
+        "ids": 40,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          158,
+          197,
+          226,
+          281
+        ],
+        "labels": 1,
+        "ids": 41,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          277,
+          184,
+          345,
+          268
+        ],
+        "labels": 2,
+        "ids": 42,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          396,
+          137,
+          464,
+          221
+        ],
+        "labels": 3,
+        "ids": 43,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          515,
+          98,
+          583,
+          182
+        ],
+        "labels": 4,
+        "ids": 44,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  }
+]

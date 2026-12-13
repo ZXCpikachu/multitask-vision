@@ -1,0 +1,14 @@
+# F:/ml/multitask-vision, Python F:/ml/.venv/Scripts/python.exe
+# Fixture generation (same generate function as python synthetic.py)
+python -X faulthandler -c "import faulthandler; faulthandler.dump_traceback_later(35);from synthetic import *;generate(Path('runs/fixture'))"
+python train.py --data-root runs/fixture --run-dir runs/smoke --epochs 2
+python evaluate.py --data-root runs/fixture --weights runs/smoke/best.pt --output runs/smoke/test
+python train.py --data-root runs/fixture --run-dir runs/overfit --epochs 35 --patience 35
+python evaluate.py --data-root runs/fixture --weights runs/overfit/best.pt --output runs/overfit/test
+python video.py --source runs/fixture/demo.mp4 --weights runs/overfit/best.pt --output runs/report/demo.mp4 --logs runs/report --no-display --snapshots
+python benchmark.py --source runs/fixture/demo.mp4 --weights runs/overfit/best.pt --device cpu cuda --sizes 320 416 640 --output runs/report
+python capture_gui.py
+python -m pytest -q --basetemp=runs/pytest-temp
+python experiments.py --run E1 E2 E3 E4 E5
+python report.py
+python -m pytest -q

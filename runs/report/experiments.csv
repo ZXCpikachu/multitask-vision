@@ -1,0 +1,15 @@
+experiment,status,dataset,map,ap50,threshold,tp,fp,fn,precision,recall,f1,coverage,accuracy,macro_f1,ap_person,ap_bicycle,ap_car,ap_bus,ap_truck,loss,obj,box,cls,missed_gt,device,size,batch,warmup,frames,peak_mib,source,weights,inference_median_ms,inference_p95_ms,inference_fps,e2e_median_ms,e2e_p95_ms,e2e_fps
+smoke,completed,synthetic,0.0,0.0,0.35,0,0,15,0.0,0.0,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,4.33645486831665,0.8910722732543945,0.9364012479782104,1.5725802183151245,0.0,,,,,,,,,,,,,,
+overfit,completed,synthetic,0.00673267338424921,0.06732673197984695,0.35,1,0,14,1.0,0.06666666666666667,0.125,0.06666666666666667,1.0,1.0,0.0,0.0,0.0,0.0,0.03366336598992348,1.5842928886413574,0.3595336377620697,0.6015974283218384,0.021564414724707603,0.0,,,,,,,,,,,,,,
+E1,not_run,COCO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+E2,not_run,COCO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+E3,not_run,COCO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+E4,not_run,COCO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+E5,not_run,COCO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+E6,not_run,camera,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fixture_speed,completed,synthetic,,,,,,,,,,,,,,,,,,,,,,,cpu,320,1,20,100,,runs/fixture/demo.mp4,runs/overfit/best.pt,47.751399999924615,49.23714500009737,21.265370796085662,52.19054999997752,53.757999999811545,19.462339254455557
+fixture_speed,completed,synthetic,,,,,,,,,,,,,,,,,,,,,,,cpu,416,1,20,100,,runs/fixture/demo.mp4,runs/overfit/best.pt,73.43814999990173,88.75847500030432,13.306141611996383,80.53309999991143,96.69017999985954,12.161611668453883
+fixture_speed,completed,synthetic,,,,,,,,,,,,,,,,,,,,,,,cpu,640,1,20,100,,runs/fixture/demo.mp4,runs/overfit/best.pt,188.72525000006135,214.18875500010017,5.190870999967552,205.27994999997645,232.05424000022958,4.763578910370413
+fixture_speed,completed,synthetic,,,,,,,,,,,,,,,,,,,,,,,cuda,320,1,20,100,61.68603515625,runs/fixture/demo.mp4,runs/overfit/best.pt,7.766850000052727,9.682490000204778,124.10868246967682,15.265649999946618,18.014225000024453,64.52376781373064
+fixture_speed,completed,synthetic,,,,,,,,,,,,,,,,,,,,,,,cuda,416,1,20,100,70.828125,runs/fixture/demo.mp4,runs/overfit/best.pt,8.603900000025533,12.047765000011168,111.35287056578854,18.953400000100373,24.52776500001619,50.97283438471624
+fixture_speed,completed,synthetic,,,,,,,,,,,,,,,,,,,,,,,cuda,640,1,20,100,104.20947265625,runs/fixture/demo.mp4,runs/overfit/best.pt,8.984750000081476,14.22725000002174,103.9956588047828,32.02964999991309,38.58915500036346,30.718763149557823

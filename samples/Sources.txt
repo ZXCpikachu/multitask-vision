@@ -1,0 +1,14 @@
+Видеоматериалы Wikimedia Commons. Лондон и Кёльн перекодированы в MP4 без звука, Токио — версия WebM 720p с Wikimedia Commons, для Кёльна размер уменьшен до 1920×1080. Каждая копия распространяется по указанной для неё лицензии. При публикации сохраните атрибуцию и отметьте дальнейшие изменения.
+
+London.mp4 | 640x480 | 30.00 FPS | 21.4 с
+Christopher Parker, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+https://commons.wikimedia.org/wiki/File:London_Traffic.webm
+
+Cars.mp4 | 1920x1080 | 24.00 FPS | 15.5 с
+Maximilian Schönherr, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Cars_Passing_by_at_Night.webm
+
+Tokyo.webm | 1280x720 | 25.00 FPS | 58.6 с
+Basile Morin, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_(video).webm
+Кадры в runs/check_real извлечены из соответствующих видео, на часть кадров нанесены предсказания. Лицензия и автор те же, что у соответствующего видео.

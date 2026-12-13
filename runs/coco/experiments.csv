@@ -1,0 +1,13 @@
+experiment,status
+E1,not_run
+E2_box1,not_run
+E2_box4,not_run
+E3_random,not_run
+E3_imagenet,not_run
+E4_320,not_run
+E4_416,not_run
+E4_640,not_run
+E5_cpu,not_run
+E5_cuda,not_run
+E6_normal,not_run
+E6_low,not_run

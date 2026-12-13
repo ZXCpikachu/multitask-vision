@@ -1,0 +1,22 @@
+{
+  "config": {
+    "size": 416,
+    "batch": 4,
+    "epochs": 35,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "patience": 35,
+    "workers": 0,
+    "amp": true,
+    "clip": 5.0,
+    "pretrained": false,
+    "obj": 1.0,
+    "box": 2.0,
+    "cls": 1.0,
+    "device": "auto"
+  },
+  "device": "cuda",
+  "weights": "runs/overfit/best.pt",
+  "split": "test"
+}

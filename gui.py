@@ -76,7 +76,7 @@ class Window(QWidget):
         self.mode.addItems(['Своя сеть • .pt','SSDLite • COCO'])
         form.addRow('Модель',self.mode)
         for label,field,mask in [('Веса',self.weights,'Checkpoint (*.pt)'),
-                                 ('Источник',self.source,'Видео (*.mp4 *.avi *.mkv *.mov)'),
+                                 ('Источник',self.source,'Видео (*.mp4 *.avi *.mkv *.mov *.webm)'),
                                  ('Запись',self.output,'Видео (*.mp4)')]:
             row = QHBoxLayout()
             row.addWidget(field)
@@ -193,5 +193,6 @@ if __name__ == '__main__':
     window.source.setText(args.source)
     window.show()
     sys.exit(app.exec())
+
 
 

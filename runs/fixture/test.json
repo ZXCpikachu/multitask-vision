@@ -1,0 +1,194 @@
+[
+  {
+    "image_id": 9,
+    "file": "val2017/9.jpg",
+    "annotations": [
+      {
+        "box": [
+          44,
+          180,
+          112,
+          264
+        ],
+        "labels": 0,
+        "ids": 90,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          163,
+          198,
+          231,
+          282
+        ],
+        "labels": 1,
+        "ids": 91,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          282,
+          167,
+          350,
+          251
+        ],
+        "labels": 2,
+        "ids": 92,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          401,
+          118,
+          469,
+          202
+        ],
+        "labels": 3,
+        "ids": 93,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          520,
+          94,
+          588,
+          178
+        ],
+        "labels": 4,
+        "ids": 94,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  },
+  {
+    "image_id": 8,
+    "file": "val2017/8.jpg",
+    "annotations": [
+      {
+        "box": [
+          43,
+          177,
+          111,
+          261
+        ],
+        "labels": 0,
+        "ids": 80,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          162,
+          198,
+          230,
+          282
+        ],
+        "labels": 1,
+        "ids": 81,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          281,
+          171,
+          349,
+          255
+        ],
+        "labels": 2,
+        "ids": 82,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          400,
+          121,
+          468,
+          205
+        ],
+        "labels": 3,
+        "ids": 83,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          519,
+          94,
+          587,
+          178
+        ],
+        "labels": 4,
+        "ids": 84,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  },
+  {
+    "image_id": 6,
+    "file": "val2017/6.jpg",
+    "annotations": [
+      {
+        "box": [
+          41,
+          170,
+          109,
+          254
+        ],
+        "labels": 0,
+        "ids": 60,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          160,
+          198,
+          228,
+          282
+        ],
+        "labels": 1,
+        "ids": 61,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          279,
+          178,
+          347,
+          262
+        ],
+        "labels": 2,
+        "ids": 62,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          398,
+          129,
+          466,
+          213
+        ],
+        "labels": 3,
+        "ids": 63,
+        "iscrowd": 0
+      },
+      {
+        "box": [
+          517,
+          95,
+          585,
+          179
+        ],
+        "labels": 4,
+        "ids": 64,
+        "iscrowd": 0
+      }
+    ],
+    "other": 0
+  },
+  {
+    "image_id": 7,
+    "file": "val2017/7.jpg",
+    "annotations": [],
+    "other": 0
+  }
+]

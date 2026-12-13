@@ -1,0 +1,2 @@
+map,ap50,threshold,tp,fp,fn,precision,recall,f1,coverage,accuracy,macro_f1,ap_person,ap_bicycle,ap_car,ap_bus,ap_truck,loss,obj,box,cls,missed_gt
+0.0,0.0,0.35,0,0,15,0.0,0.0,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,4.33645486831665,0.8910722732543945,0.9364012479782104,1.5725802183151245,0.0

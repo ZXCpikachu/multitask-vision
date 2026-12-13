@@ -1,0 +1,50 @@
+{
+  "E1": {
+    "experiment": "E1",
+    "status": "not_run"
+  },
+  "E2_box1": {
+    "experiment": "E2_box1",
+    "status": "not_run"
+  },
+  "E2_box4": {
+    "experiment": "E2_box4",
+    "status": "not_run"
+  },
+  "E3_random": {
+    "experiment": "E3_random",
+    "status": "not_run"
+  },
+  "E3_imagenet": {
+    "experiment": "E3_imagenet",
+    "status": "not_run"
+  },
+  "E4_320": {
+    "experiment": "E4_320",
+    "status": "not_run"
+  },
+  "E4_416": {
+    "experiment": "E4_416",
+    "status": "not_run"
+  },
+  "E4_640": {
+    "experiment": "E4_640",
+    "status": "not_run"
+  },
+  "E5_cpu": {
+    "experiment": "E5_cpu",
+    "status": "not_run"
+  },
+  "E5_cuda": {
+    "experiment": "E5_cuda",
+    "status": "not_run"
+  },
+  "E6_normal": {
+    "experiment": "E6_normal",
+    "status": "not_run"
+  },
+  "E6_low": {
+    "experiment": "E6_low",
+    "status": "not_run"
+  }
+}

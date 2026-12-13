@@ -1,0 +1,100 @@
+{"frame_id": 20, "detections": []}
+{"frame_id": 21, "detections": []}
+{"frame_id": 22, "detections": []}
+{"frame_id": 23, "detections": []}
+{"frame_id": 24, "detections": []}
+{"frame_id": 25, "detections": []}
+{"frame_id": 26, "detections": []}
+{"frame_id": 27, "detections": []}
+{"frame_id": 28, "detections": []}
+{"frame_id": 29, "detections": [{"bbox": [530.5391235351562, 160.0692138671875, 578.387451171875, 216.3662872314453], "class_id": 4, "score": 0.36718079447746277}]}
+{"frame_id": 30, "detections": []}
+{"frame_id": 31, "detections": []}
+{"frame_id": 32, "detections": []}
+{"frame_id": 33, "detections": []}
+{"frame_id": 34, "detections": []}
+{"frame_id": 35, "detections": []}
+{"frame_id": 36, "detections": []}
+{"frame_id": 37, "detections": []}
+{"frame_id": 38, "detections": []}
+{"frame_id": 39, "detections": []}
+{"frame_id": 40, "detections": []}
+{"frame_id": 41, "detections": []}
+{"frame_id": 42, "detections": []}
+{"frame_id": 43, "detections": []}
+{"frame_id": 44, "detections": []}
+{"frame_id": 45, "detections": []}
+{"frame_id": 46, "detections": [{"bbox": [522.6814575195312, 209.668212890625, 568.0415649414062, 266.5961608886719], "class_id": 4, "score": 0.36398106813430786}]}
+{"frame_id": 47, "detections": [{"bbox": [522.705810546875, 207.4280548095703, 569.6947631835938, 267.4996337890625], "class_id": 4, "score": 0.39958202838897705}]}
+{"frame_id": 48, "detections": [{"bbox": [522.4718017578125, 206.35020446777344, 570.5957641601562, 266.98992919921875], "class_id": 4, "score": 0.3923209607601166}]}
+{"frame_id": 49, "detections": []}
+{"frame_id": 50, "detections": [{"bbox": [522.5938720703125, 206.21768188476562, 573.048095703125, 268.4107360839844], "class_id": 4, "score": 0.4147961139678955}]}
+{"frame_id": 51, "detections": [{"bbox": [523.5541381835938, 206.404052734375, 574.579833984375, 269.08038330078125], "class_id": 4, "score": 0.43662896752357483}]}
+{"frame_id": 52, "detections": [{"bbox": [529.1217041015625, 209.52186584472656, 578.1351928710938, 265.84869384765625], "class_id": 4, "score": 0.3897530436515808}]}
+{"frame_id": 53, "detections": []}
+{"frame_id": 54, "detections": [{"bbox": [531.3004760742188, 206.34902954101562, 581.6464233398438, 264.12109375], "class_id": 4, "score": 0.36429986357688904}]}
+{"frame_id": 55, "detections": []}
+{"frame_id": 56, "detections": []}
+{"frame_id": 57, "detections": []}
+{"frame_id": 58, "detections": []}
+{"frame_id": 59, "detections": []}
+{"frame_id": 60, "detections": []}
+{"frame_id": 61, "detections": []}
+{"frame_id": 62, "detections": []}
+{"frame_id": 63, "detections": []}
+{"frame_id": 64, "detections": []}
+{"frame_id": 65, "detections": []}
+{"frame_id": 66, "detections": [{"bbox": [303.2765808105469, 203.80946350097656, 351.2724609375, 262.5050354003906], "class_id": 2, "score": 0.3657461702823639}]}
+{"frame_id": 67, "detections": [{"bbox": [302.0716857910156, 203.27464294433594, 352.70361328125, 264.5110168457031], "class_id": 2, "score": 0.4324291944503784}]}
+{"frame_id": 68, "detections": [{"bbox": [303.65301513671875, 202.77320861816406, 354.2314758300781, 266.025634765625], "class_id": 2, "score": 0.4052141308784485}]}
+{"frame_id": 69, "detections": [{"bbox": [284.8509826660156, 209.79563903808594, 334.5085754394531, 264.1820068359375], "class_id": 2, "score": 0.3530031740665436}]}
+{"frame_id": 70, "detections": []}
+{"frame_id": 71, "detections": [{"bbox": [283.255859375, 207.83062744140625, 335.33843994140625, 267.47454833984375], "class_id": 2, "score": 0.4319593608379364}]}
+{"frame_id": 72, "detections": [{"bbox": [284.010986328125, 206.32545471191406, 336.05279541015625, 267.11224365234375], "class_id": 2, "score": 0.42178234457969666}]}
+{"frame_id": 73, "detections": [{"bbox": [284.7837219238281, 206.62684631347656, 336.0646667480469, 267.8369140625], "class_id": 2, "score": 0.39570531249046326}]}
+{"frame_id": 74, "detections": []}
+{"frame_id": 75, "detections": []}
+{"frame_id": 76, "detections": []}
+{"frame_id": 77, "detections": []}
+{"frame_id": 78, "detections": []}
+{"frame_id": 79, "detections": []}
+{"frame_id": 80, "detections": []}
+{"frame_id": 81, "detections": []}
+{"frame_id": 82, "detections": []}
+{"frame_id": 83, "detections": []}
+{"frame_id": 84, "detections": []}
+{"frame_id": 85, "detections": []}
+{"frame_id": 86, "detections": []}
+{"frame_id": 87, "detections": []}
+{"frame_id": 88, "detections": []}
+{"frame_id": 89, "detections": []}
+{"frame_id": 90, "detections": []}
+{"frame_id": 91, "detections": []}
+{"frame_id": 92, "detections": []}
+{"frame_id": 93, "detections": [{"bbox": [522.0226440429688, 108.1916732788086, 569.9251098632812, 170.94473266601562], "class_id": 4, "score": 0.41296541690826416}, {"bbox": [285.4700622558594, 158.8672637939453, 334.4818115234375, 215.55453491210938], "class_id": 2, "score": 0.3507874011993408}]}
+{"frame_id": 94, "detections": [{"bbox": [523.1885375976562, 107.78836822509766, 571.3675537109375, 172.2994384765625], "class_id": 4, "score": 0.4464775025844574}, {"bbox": [284.52398681640625, 153.60401916503906, 335.6726379394531, 212.7352752685547], "class_id": 2, "score": 0.4007386267185211}]}
+{"frame_id": 95, "detections": [{"bbox": [522.1420288085938, 110.63798522949219, 572.0344848632812, 173.80535888671875], "class_id": 4, "score": 0.39622044563293457}, {"bbox": [285.8716735839844, 147.54928588867188, 335.9038391113281, 205.90335083007812], "class_id": 2, "score": 0.3564271330833435}, {"bbox": [401.6108703613281, 111.93794250488281, 452.40521240234375, 165.9198455810547], "class_id": 3, "score": 0.3552662432193756}]}
+{"frame_id": 96, "detections": [{"bbox": [521.15869140625, 112.01646423339844, 572.5270385742188, 174.22406005859375], "class_id": 4, "score": 0.3871029317378998}, {"bbox": [286.75616455078125, 145.96206665039062, 335.9694519042969, 205.58287048339844], "class_id": 2, "score": 0.3563387989997864}]}
+{"frame_id": 97, "detections": []}
+{"frame_id": 98, "detections": []}
+{"frame_id": 99, "detections": []}
+{"frame_id": 100, "detections": []}
+{"frame_id": 101, "detections": []}
+{"frame_id": 102, "detections": []}
+{"frame_id": 103, "detections": []}
+{"frame_id": 104, "detections": []}
+{"frame_id": 105, "detections": []}
+{"frame_id": 106, "detections": []}
+{"frame_id": 107, "detections": []}
+{"frame_id": 108, "detections": []}
+{"frame_id": 109, "detections": []}
+{"frame_id": 110, "detections": []}
+{"frame_id": 111, "detections": []}
+{"frame_id": 112, "detections": []}
+{"frame_id": 113, "detections": [{"bbox": [303.20159912109375, 104.71238708496094, 352.29583740234375, 164.32315063476562], "class_id": 2, "score": 0.3670767545700073}]}
+{"frame_id": 114, "detections": [{"bbox": [304.28143310546875, 104.38737487792969, 352.764892578125, 165.1739501953125], "class_id": 2, "score": 0.35842832922935486}]}
+{"frame_id": 115, "detections": []}
+{"frame_id": 116, "detections": [{"bbox": [45.76587677001953, 160.49542236328125, 97.35501861572266, 224.58212280273438], "class_id": 0, "score": 0.3943946957588196}, {"bbox": [285.7284851074219, 108.12660217285156, 335.93023681640625, 166.93911743164062], "class_id": 2, "score": 0.37270841002464294}]}
+{"frame_id": 117, "detections": [{"bbox": [284.9104309082031, 108.91914367675781, 334.38275146484375, 167.24681091308594], "class_id": 2, "score": 0.3614230155944824}, {"bbox": [47.88135528564453, 160.1430206298828, 98.50379943847656, 221.49888610839844], "class_id": 0, "score": 0.35083574056625366}]}
+{"frame_id": 118, "detections": [{"bbox": [287.41973876953125, 110.20374298095703, 334.5182800292969, 166.9392852783203], "class_id": 2, "score": 0.38292402029037476}]}
+{"frame_id": 119, "detections": []}

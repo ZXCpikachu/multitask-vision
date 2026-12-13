@@ -1,0 +1,120 @@
+{"frame_id": 0, "detections": []}
+{"frame_id": 1, "detections": []}
+{"frame_id": 2, "detections": []}
+{"frame_id": 3, "detections": []}
+{"frame_id": 4, "detections": []}
+{"frame_id": 5, "detections": []}
+{"frame_id": 6, "detections": []}
+{"frame_id": 7, "detections": []}
+{"frame_id": 8, "detections": []}
+{"frame_id": 9, "detections": []}
+{"frame_id": 10, "detections": []}
+{"frame_id": 11, "detections": []}
+{"frame_id": 12, "detections": []}
+{"frame_id": 13, "detections": []}
+{"frame_id": 14, "detections": []}
+{"frame_id": 15, "detections": []}
+{"frame_id": 16, "detections": []}
+{"frame_id": 17, "detections": []}
+{"frame_id": 18, "detections": []}
+{"frame_id": 19, "detections": []}
+{"frame_id": 20, "detections": []}
+{"frame_id": 21, "detections": []}
+{"frame_id": 22, "detections": []}
+{"frame_id": 23, "detections": []}
+{"frame_id": 24, "detections": []}
+{"frame_id": 25, "detections": []}
+{"frame_id": 26, "detections": []}
+{"frame_id": 27, "detections": []}
+{"frame_id": 28, "detections": []}
+{"frame_id": 29, "detections": []}
+{"frame_id": 30, "detections": []}
+{"frame_id": 31, "detections": []}
+{"frame_id": 32, "detections": []}
+{"frame_id": 33, "detections": []}
+{"frame_id": 34, "detections": []}
+{"frame_id": 35, "detections": []}
+{"frame_id": 36, "detections": []}
+{"frame_id": 37, "detections": []}
+{"frame_id": 38, "detections": []}
+{"frame_id": 39, "detections": []}
+{"frame_id": 40, "detections": []}
+{"frame_id": 41, "detections": []}
+{"frame_id": 42, "detections": []}
+{"frame_id": 43, "detections": []}
+{"frame_id": 44, "detections": []}
+{"frame_id": 45, "detections": []}
+{"frame_id": 46, "detections": []}
+{"frame_id": 47, "detections": []}
+{"frame_id": 48, "detections": []}
+{"frame_id": 49, "detections": []}
+{"frame_id": 50, "detections": []}
+{"frame_id": 51, "detections": []}
+{"frame_id": 52, "detections": []}
+{"frame_id": 53, "detections": []}
+{"frame_id": 54, "detections": []}
+{"frame_id": 55, "detections": []}
+{"frame_id": 56, "detections": []}
+{"frame_id": 57, "detections": []}
+{"frame_id": 58, "detections": []}
+{"frame_id": 59, "detections": [{"bbox": [1102.7205810546875, 448.2457275390625, 1375.251953125, 614.98681640625], "class_id": 2, "score": 0.3509785532951355}]}
+{"frame_id": 60, "detections": [{"bbox": [1111.895751953125, 456.0924072265625, 1420.431396484375, 619.8413696289062], "class_id": 2, "score": 0.4565156400203705}]}
+{"frame_id": 61, "detections": [{"bbox": [1124.9075927734375, 440.60986328125, 1460.2742919921875, 635.4110717773438], "class_id": 2, "score": 0.7945977449417114}]}
+{"frame_id": 62, "detections": [{"bbox": [1139.1630859375, 455.90814208984375, 1488.3592529296875, 642.984130859375], "class_id": 2, "score": 0.9041845202445984}]}
+{"frame_id": 63, "detections": [{"bbox": [1150.6329345703125, 466.76220703125, 1519.1129150390625, 645.737548828125], "class_id": 2, "score": 0.9290609359741211}]}
+{"frame_id": 64, "detections": [{"bbox": [1159.375, 455.5532531738281, 1544.808349609375, 658.7697143554688], "class_id": 2, "score": 0.9747208952903748}]}
+{"frame_id": 65, "detections": [{"bbox": [1177.425537109375, 470.0118103027344, 1604.5133056640625, 672.6713256835938], "class_id": 2, "score": 0.9619725942611694}]}
+{"frame_id": 66, "detections": [{"bbox": [1182.717041015625, 473.555419921875, 1630.90380859375, 680.2490234375], "class_id": 2, "score": 0.9903136491775513}]}
+{"frame_id": 67, "detections": [{"bbox": [1189.5662841796875, 467.0379638671875, 1661.46875, 680.4562377929688], "class_id": 2, "score": 0.9936755299568176}]}
+{"frame_id": 68, "detections": [{"bbox": [1194.2105712890625, 462.697021484375, 1699.177490234375, 692.395263671875], "class_id": 2, "score": 0.9775811433792114}]}
+{"frame_id": 69, "detections": [{"bbox": [1237.1715087890625, 466.03912353515625, 1788.7635498046875, 702.4840087890625], "class_id": 2, "score": 0.9905091524124146}]}
+{"frame_id": 70, "detections": [{"bbox": [1247.5596923828125, 460.576416015625, 1822.9302978515625, 725.9684448242188], "class_id": 2, "score": 0.9724747538566589}]}
+{"frame_id": 71, "detections": [{"bbox": [1285.7994384765625, 460.3966369628906, 1888.3203125, 745.628662109375], "class_id": 2, "score": 0.9978613257408142}]}
+{"frame_id": 72, "detections": [{"bbox": [1295.2481689453125, 460.2767333984375, 1898.8436279296875, 736.8353881835938], "class_id": 2, "score": 0.9932257533073425}]}
+{"frame_id": 73, "detections": [{"bbox": [1325.495849609375, 458.5694274902344, 1920.0, 780.5588989257812], "class_id": 2, "score": 0.9890084862709045}]}
+{"frame_id": 74, "detections": [{"bbox": [1377.82861328125, 456.28045654296875, 1911.286865234375, 790.8646240234375], "class_id": 2, "score": 0.982506275177002}]}
+{"frame_id": 75, "detections": [{"bbox": [1381.6015625, 457.43109130859375, 1912.193359375, 801.9476318359375], "class_id": 2, "score": 0.9842439889907837}]}
+{"frame_id": 76, "detections": [{"bbox": [1413.8773193359375, 454.7192077636719, 1914.6639404296875, 758.5169067382812], "class_id": 2, "score": 0.978455126285553}]}
+{"frame_id": 77, "detections": [{"bbox": [1476.3388671875, 456.902587890625, 1917.86962890625, 765.6663818359375], "class_id": 2, "score": 0.9804860353469849}]}
+{"frame_id": 78, "detections": [{"bbox": [1502.8544921875, 463.28753662109375, 1920.0, 769.2219848632812], "class_id": 2, "score": 0.9504722952842712}]}
+{"frame_id": 79, "detections": [{"bbox": [1545.2838134765625, 463.6128234863281, 1920.0, 781.9036865234375], "class_id": 2, "score": 0.8965591192245483}]}
+{"frame_id": 80, "detections": [{"bbox": [1578.8133544921875, 454.9871826171875, 1919.4503173828125, 795.2233276367188], "class_id": 2, "score": 0.9487482309341431}]}
+{"frame_id": 81, "detections": [{"bbox": [1672.42138671875, 475.9304504394531, 1916.87353515625, 809.474853515625], "class_id": 2, "score": 0.8577172160148621}]}
+{"frame_id": 82, "detections": [{"bbox": [1722.5797119140625, 500.9029235839844, 1916.619873046875, 773.581787109375], "class_id": 2, "score": 0.45471155643463135}]}
+{"frame_id": 83, "detections": []}
+{"frame_id": 84, "detections": []}
+{"frame_id": 85, "detections": []}
+{"frame_id": 86, "detections": []}
+{"frame_id": 87, "detections": []}
+{"frame_id": 88, "detections": []}
+{"frame_id": 89, "detections": []}
+{"frame_id": 90, "detections": []}
+{"frame_id": 91, "detections": []}
+{"frame_id": 92, "detections": []}
+{"frame_id": 93, "detections": []}
+{"frame_id": 94, "detections": []}
+{"frame_id": 95, "detections": []}
+{"frame_id": 96, "detections": []}
+{"frame_id": 97, "detections": []}
+{"frame_id": 98, "detections": []}
+{"frame_id": 99, "detections": []}
+{"frame_id": 100, "detections": []}
+{"frame_id": 101, "detections": []}
+{"frame_id": 102, "detections": []}
+{"frame_id": 103, "detections": []}
+{"frame_id": 104, "detections": []}
+{"frame_id": 105, "detections": []}
+{"frame_id": 106, "detections": []}
+{"frame_id": 107, "detections": []}
+{"frame_id": 108, "detections": []}
+{"frame_id": 109, "detections": []}
+{"frame_id": 110, "detections": []}
+{"frame_id": 111, "detections": []}
+{"frame_id": 112, "detections": []}
+{"frame_id": 113, "detections": []}
+{"frame_id": 114, "detections": []}
+{"frame_id": 115, "detections": []}
+{"frame_id": 116, "detections": []}
+{"frame_id": 117, "detections": []}
+{"frame_id": 118, "detections": []}
+{"frame_id": 119, "detections": []}
