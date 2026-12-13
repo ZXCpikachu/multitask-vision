@@ -1,0 +1,44 @@
+{
+  "dataset": "COCO2017",
+  "seed": 42,
+  "available": 13157,
+  "train": {
+    "images": 3538,
+    "classes": {
+      "person": 11283,
+      "bicycle": 728,
+      "car": 4887,
+      "bus": 644,
+      "truck": 1102
+    },
+    "crowd_ignored": 267,
+    "negative": 384,
+    "other_background": 14255
+  },
+  "val": {
+    "images": 320,
+    "classes": {
+      "person": 666,
+      "bicycle": 14,
+      "car": 94,
+      "bus": 19,
+      "truck": 19
+    },
+    "crowd_ignored": 15,
+    "negative": 155,
+    "other_background": 1401
+  },
+  "test": {
+    "images": 500,
+    "classes": {
+      "person": 1048,
+      "bicycle": 38,
+      "car": 184,
+      "bus": 22,
+      "truck": 43
+    },
+    "crowd_ignored": 23,
+    "negative": 205,
+    "other_background": 2243
+  }
+}

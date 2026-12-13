@@ -24,3 +24,37 @@ def predict(outputs, metas, threshold=.35):
     scores = prob * o.squeeze(-1).sigmoid()
     return [suppress(inverse(b, m), v, l, threshold)
             for b, m, v, l in zip(decode(p, s, d), metas, scores, labels, strict=True)]
+
+
+def filter_duplicates(detections):
+    """Extra display filtering after standard NMS. Keep distinct classes separate."""
+    def area(d):
+        x,y,r,b = d['bbox']
+        return (r-x)*(b-y)
+
+    def conflict(a,b):
+        if a['class_id'] != b['class_id']:
+            return False
+        x,y,r,t = a['bbox']
+        u,v,w,h = b['bbox']
+        intersection = max(0,min(r,w)-max(x,u))*max(0,min(t,h)-max(y,v))
+        if not intersection:
+            return False
+        small,large = sorted((area(a),area(b)))
+        iou = intersection/(large+small-intersection)
+        if a['class_id'] in (2,3,4):
+            return iou >= .30 or intersection >= .72*small
+        return iou >= .45 or (intersection >= .90*small and small >= .45*large)
+
+    # Prefer the whole vehicle when several smaller predictions have similar scores.
+    def priority(d):
+        if d['class_id'] not in (2,3,4):
+            return d['score']
+        nested = sum(area(other)<area(d)*.65 and conflict(d,other) for other in detections)
+        return d['score'] + min(.16,.055*nested)
+
+    kept = []
+    for d in sorted(detections,key=priority,reverse=True):
+        if not any(conflict(d,k) for k in kept):
+            kept.append(d)
+    return sorted(kept,key=lambda d:d['score'],reverse=True)

@@ -119,3 +119,43 @@ def test_integration(tmp_path):
     capture = cv2.VideoCapture(str(result))
     assert capture.read()[0]
     capture.release()
+
+
+def test_prefetched_targets(tmp_path):
+    from src.engine import loader, prepared
+    generate(tmp_path)
+    batches = loader(tmp_path,'val',dict(size=96,batch=2,workers=0))
+    x,targets,_,_,assigned = next(prepared(batches,96))
+    with torch.no_grad():
+        outputs = MultiTaskDetector().eval()(x)
+        reference = losses(outputs,targets)
+        cached = losses(outputs,targets,assigned=assigned)
+        torch.testing.assert_close(reference,cached)
+
+
+def test_display_duplicates():
+    from src.postprocess import filter_duplicates
+    def box(label,x,r,score):
+        return dict(class_id=label,bbox=[x,0,r,100],score=score)
+    car = box(2,0,100,.60)
+    part = box(2,25,48,.63)
+    next_car = box(2,91,191,.56)
+    people = [box(0,0,40,.72),box(0,26,66,.64)]
+    result = filter_duplicates([car,part,next_car,*people])
+    assert part not in result and car in result and next_car in result
+    assert all(p in result for p in people)
+    assert filter_duplicates([])==[]
+
+
+def test_playback_speed(monkeypatch):
+    import video
+    now = [0.01]
+    monkeypatch.setattr(video,'perf_counter',lambda:now[0])
+    monkeypatch.setattr(video,'sleep',lambda dt:now.__setitem__(0,now[0]+dt))
+    for speed in (.25,.5,1,2,4):
+        now[0] = .005
+        assert abs(video.pace(0,25,lambda:speed,lambda:False)-.04/speed)<1e-8
+    now[0] = .01
+    assert video.pace(0,25,lambda:0,lambda:False)==.01
+    assert video.pace(0,25,lambda:.25,lambda:True)==.01
+    assert video.pace(0,25,lambda:.25 if now[0]<.03 else 2,lambda:False)==.03

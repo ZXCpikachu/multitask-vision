@@ -1,0 +1,32 @@
+[
+  {
+    "video": "London",
+    "frames": 642,
+    "with_detection": 630,
+    "person": 465,
+    "bicycle": 1,
+    "car": 429,
+    "bus": 313,
+    "truck": 139
+  },
+  {
+    "video": "Cars",
+    "frames": 372,
+    "with_detection": 319,
+    "person": 83,
+    "bicycle": 0,
+    "car": 305,
+    "bus": 10,
+    "truck": 0
+  },
+  {
+    "video": "Tokyo",
+    "frames": 1464,
+    "with_detection": 1454,
+    "person": 1454,
+    "bicycle": 72,
+    "car": 705,
+    "bus": 467,
+    "truck": 3
+  }
+]

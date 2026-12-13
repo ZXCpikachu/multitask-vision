@@ -2,12 +2,25 @@ import argparse
 import json
 from contextlib import ExitStack
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 import cv2
 import torch
 from src.utils import NAMES, device, load
 from src.data import letterbox
-from src.postprocess import predict
+from src.postprocess import predict, filter_duplicates
+
+
+def pace(previous, fps, speed, stopped):
+    """Wait only for the time left after processing, allowing live speed changes."""
+    while previous is not None and not stopped():
+        factor = speed()
+        if factor <= 0:
+            break
+        remaining = previous + 1/(fps*factor) - perf_counter()
+        if remaining <= 0:
+            break
+        sleep(min(.01, remaining))
+    return perf_counter()
 
 
 def sync(dev):
@@ -30,7 +43,7 @@ def draw(frame, detections):
 @torch.inference_mode()
 def stream(source, weights, backend='auto', output=None, display=False, threshold=.35,
            logs=Path('runs/video'), callback=None, stopped=lambda:False,
-           size=None, warmup=0, limit=None, snapshots=False):
+           size=None, warmup=0, limit=None, snapshots=False, deduplicate=False, speed=None):
     dev = device(backend)
     reference_mode = str(weights) == 'ssdlite'
     if reference_mode:
@@ -56,6 +69,10 @@ def stream(source, weights, backend='auto', output=None, display=False, threshol
         pred = stack.enter_context((logs/'predictions.jsonl').open('w'))
         times = stack.enter_context((logs/'timing.jsonl').open('w'))
         writer = None
+        previous = None
+        source_fps = cap.get(cv2.CAP_PROP_FPS)
+        if not 0 < source_fps < 10000:
+            source_fps = 25
         i = 0
         while not stopped() and (limit is None or i < warmup+limit):
             sync(dev)
@@ -81,6 +98,8 @@ def stream(source, weights, backend='auto', output=None, display=False, threshol
             result = reference.select(out[0],score) if reference_mode else predict(out,[meta],score)[0]
             detections = [dict(bbox=b,class_id=l,score=v) for b,l,v in
                           zip(*(result[k].tolist() for k in ('boxes','labels','scores')))]
+            if deduplicate:
+                detections = filter_duplicates(detections)
             counts = draw(frame,detections)
             if reference_mode:
                 cv2.putText(frame,'SSDLite COCO',(14,28),0,.7,(80,240,240),2)
@@ -101,11 +120,15 @@ def stream(source, weights, backend='auto', output=None, display=False, threshol
                 if writer is None:
                     Path(output).parent.mkdir(parents=True,exist_ok=True)
                     writer = cv2.VideoWriter(str(output),cv2.VideoWriter_fourcc(*'mp4v'),
-                                             cap.get(cv2.CAP_PROP_FPS) or 25,frame.shape[1::-1])
+                                             source_fps,frame.shape[1::-1])
                     stack.callback(writer.release)
                     if not writer.isOpened():
                         raise IOError('Ошибка записи MP4')
                 writer.write(frame)
+            if speed is not None and not camera:
+                previous = pace(previous,source_fps,speed,stopped)
+                if stopped():
+                    break
             if callback:
                 callback(frame,counts,fps)
             if display:
@@ -127,7 +150,8 @@ if __name__ == '__main__':
     p.add_argument('--threshold',type=float,default=.35)
     p.add_argument('--no-display',action='store_true')
     p.add_argument('--snapshots',action='store_true')
+    p.add_argument('--deduplicate',action='store_true')
     a = p.parse_args()
     rows,_ = stream(a.source,a.weights,a.device,a.output,not a.no_display,a.threshold,
-                    a.logs,snapshots=a.snapshots)
+                    a.logs,snapshots=a.snapshots,deduplicate=a.deduplicate)
     print(len(rows),'frames')

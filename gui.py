@@ -2,7 +2,7 @@ import argparse
 import sys
 from PySide6.QtCore import QThread, Signal, Qt
 from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import (QApplication,QWidget,QLabel,QLineEdit,QPushButton,QComboBox,
+from PySide6.QtWidgets import (QApplication,QCheckBox,QWidget,QLabel,QLineEdit,QPushButton,QComboBox,
                                QDoubleSpinBox,QHBoxLayout,QVBoxLayout,QFileDialog,QFormLayout,
                                QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView)
 from video import stream
@@ -13,11 +13,14 @@ class Worker(QThread):
     image = Signal(QImage,list,float)
     error = Signal(str)
 
-    def __init__(self,source,weights,backend,output,score):
+    def __init__(self,source,weights,backend,output,score,deduplicate):
         super().__init__()
         self.args = source,weights,backend,output
+        self.deduplicate = deduplicate
+        self.speed = 1.0
         self.score = score
         self.pending = False
+        self.logs = 'runs/gui_ssdlite' if weights=='ssdlite' else 'runs/gui'
 
     def send(self,frame,counts,fps):
         if not self.pending:
@@ -28,8 +31,8 @@ class Worker(QThread):
 
     def run(self):
         try:
-            stream(*self.args,threshold=lambda:self.score,callback=self.send,
-                   stopped=self.isInterruptionRequested,logs='runs/gui_ssdlite' if self.args[1]=='ssdlite' else 'runs/gui')
+            stream(*self.args,speed=lambda:self.speed,deduplicate=self.deduplicate,threshold=lambda:self.score,callback=self.send,
+                   stopped=self.isInterruptionRequested,logs=self.logs)
         except Exception as e:
             self.error.emit(str(e))
 
@@ -90,6 +93,9 @@ class Window(QWidget):
         self.backend = QComboBox()
         self.backend.addItems(['auto','cpu','cuda'])
         form.addRow('Устройство',self.backend)
+        self.clean = QCheckBox('Убирать дубли рамок')
+        self.clean.setChecked(True)
+        form.addRow(self.clean)
         side.addWidget(self.inputs)
         self.score = QDoubleSpinBox()
         self.score.setDecimals(3)
@@ -99,6 +105,15 @@ class Window(QWidget):
         self.score.valueChanged.connect(self.change_score)
         opts = QFormLayout()
         opts.addRow('Порог уверенности',self.score)
+        self.speed = QComboBox()
+        for factor in (.25,.5,.75,1,1.25,1.5,2,4,0):
+            self.speed.addItem(str(factor).replace('.',',')+'×' if factor else 'Максимум',factor)
+        self.speed.setCurrentIndex(3)
+        self.speed.currentIndexChanged.connect(self.change_speed)
+        self.speed.setToolTip('Скорость просмотра файла. Запись сохраняет исходную частоту кадров.')
+        self.source.textChanged.connect(lambda value:self.speed.setEnabled(not value.isdigit()))
+        self.speed.setEnabled(not self.source.text().isdigit())
+        opts.addRow('Скорость видео',self.speed)
         side.addLayout(opts)
         buttons = QHBoxLayout()
         self.start,self.stop = QPushButton('Старт'),QPushButton('Стоп')
@@ -134,9 +149,16 @@ class Window(QWidget):
         if self.worker:
             self.worker.score = v
 
+    def change_speed(self):
+        if self.worker:
+            self.worker.speed = self.speed.currentData()
+
     def begin(self):
         self.worker = Worker(self.source.text(),'ssdlite' if self.mode.currentIndex() else self.weights.text(),self.backend.currentText(),
-                             self.output.text(),self.score.value())
+                             self.output.text(),self.score.value(),self.clean.isChecked())
+        self.change_speed()
+        if hasattr(self, 'logs'):
+            self.worker.logs = self.logs
         self.worker.image.connect(self.render_frame)
         self.worker.error.connect(self.failed)
         self.worker.finished.connect(self.done)
@@ -154,7 +176,7 @@ class Window(QWidget):
                               Qt.KeepAspectRatio,Qt.SmoothTransformation))
         for i,n in enumerate(counts):
             self.grid.item(i,1).setText(str(n))
-        self.status.setText(f'Обработка   •   {fps:.1f} FPS   •   Последовательное чтение')
+        self.status.setText(f'Скорость обработки   •   {fps:.1f} FPS   •   Последовательное чтение')
         self.worker.pending = False
 
     def cancel(self):
@@ -183,6 +205,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='MultiTask Vision GUI')
     parser.add_argument('--weights',default='')
     parser.add_argument('--source',default='0')
+    parser.add_argument('--threshold',type=float,default=.35)
     args = parser.parse_args()
     app = QApplication(sys.argv)
     window = Window()
@@ -190,6 +213,7 @@ if __name__ == '__main__':
         window.mode.setCurrentIndex(1)
     else:
         window.weights.setText(args.weights)
+    window.score.setValue(args.threshold)
     window.source.setText(args.source)
     window.show()
     sys.exit(app.exec())

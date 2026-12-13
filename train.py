@@ -20,7 +20,15 @@ def train(cfg, root, out, resume=None):
                 raise ValueError('Resume configuration mismatch: '+k)
     else:
         model = MultiTaskDetector(pretrained=cfg['pretrained']).to(dev)
-    opt = torch.optim.AdamW(model.parameters(),lr=cfg['lr'],weight_decay=cfg['weight_decay'])
+    params = model.parameters()
+    if cfg.get('prefetch_targets'):
+        import cv2
+        cv2.setNumThreads(1)
+        torch.set_num_threads(1)
+        model.to(memory_format=torch.channels_last)
+        params = [dict(params=model.backbone.parameters(),lr=cfg['lr']*.1),
+                  dict(params=[v for k,v in model.named_parameters() if not k.startswith('backbone.')])]
+    opt = torch.optim.AdamW(params,lr=cfg['lr'],weight_decay=cfg['weight_decay'])
     schedule = torch.optim.lr_scheduler.StepLR(opt,step_size=7,gamma=.5)
     scaler = torch.amp.GradScaler('cuda',enabled=cfg['amp'] and dev.type=='cuda',init_scale=1024)
     rows, start, best, stale = [], 0, -float('inf'), 0
@@ -37,7 +45,7 @@ def train(cfg, root, out, resume=None):
         seed_all(cfg['seed']+i)
         a,_ = epoch(model,tr,cfg,dev,opt,scaler)
         b,(metrics,_,_) = epoch(model,va,cfg,dev)
-        row = dict(epoch=i,lr=opt.param_groups[0]['lr'],map=metrics['map'],ap50=metrics['ap50'])
+        row = dict(epoch=i,lr=opt.param_groups[-1]['lr'],map=metrics['map'],ap50=metrics['ap50'])
         for prefix, values in [('train_',a),('val_',b)]:
             row.update({prefix+k:v for k,v in values.items()})
         print(row,flush=True)

@@ -24,6 +24,7 @@ if __name__ == '__main__':
     args.out.mkdir(parents=True,exist_ok=True)
     app = QApplication([])
     win = Capture()
+    win.logs = args.out/'logs'
     win.source.setText(args.source)
     win.weights.setText(args.weights)
     win.show()

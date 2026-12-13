@@ -1,0 +1,8 @@
+device: cuda
+size: 416
+batch: 16
+pretrained: true
+prefetch_targets: true
+epochs: 8
+patience: 4
+lr: 0.0003
