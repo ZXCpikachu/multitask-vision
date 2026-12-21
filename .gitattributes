@@ -1,3 +1,5 @@
 runs/traffic/best.pt filter=lfs diff=lfs merge=lfs -text
 runs/traffic/last.pt filter=lfs diff=lfs merge=lfs -text
 runs/traffic/Tokyo/result.mp4 filter=lfs diff=lfs merge=lfs -text
+runs/traffic_v2/best.pt filter=lfs diff=lfs merge=lfs -text
+runs/traffic_v2/last.pt filter=lfs diff=lfs merge=lfs -text

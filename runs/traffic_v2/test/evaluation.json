@@ -1,0 +1,26 @@
+{
+  "config": {
+    "size": 640,
+    "batch": 4,
+    "epochs": 40,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "patience": 10,
+    "workers": 0,
+    "amp": true,
+    "clip": 5.0,
+    "pretrained": true,
+    "obj": 1.0,
+    "box": 2.0,
+    "cls": 1.0,
+    "device": "cuda",
+    "scheduler": "cosine",
+    "warmup_epochs": 3,
+    "ema_decay": 0.999,
+    "prefetch_targets": true
+  },
+  "device": "cuda",
+  "weights": "runs/traffic_v2/best.pt",
+  "split": "test"
+}
