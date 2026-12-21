@@ -3,21 +3,41 @@ from pathlib import Path
 import torch
 import yaml
 from src.engine import epoch, loader
+from src.training import DEFAULTS, ModelEMA, make_scheduler, validate_training_config
 from src.utils import MAPPING, NAMES, device, dump, seed_all, table, load
 from src.model import MultiTaskDetector
 from src.visualize import history_plots
 
 
+def resume_mismatch(cfg, saved):
+    for k in ('size','batch','seed','obj','box','cls','lr','weight_decay','pretrained'):
+        if cfg[k] != saved[k]:
+            return k
+    if cfg['scheduler'] != saved.get('scheduler', 'step'):
+        return 'scheduler'
+    if cfg['warmup_epochs'] != saved.get('warmup_epochs', 0):
+        return 'warmup_epochs'
+    if cfg['scheduler'] == 'cosine' and cfg['epochs'] != saved.get('epochs'):
+        return 'epochs'
+    if cfg['ema_decay'] != saved.get('ema_decay', 0.0):
+        return 'ema_decay'
+    return None
+
+
 def train(cfg, root, out, resume=None):
+    cfg = dict(cfg)
+    for k,v in DEFAULTS.items():
+        cfg.setdefault(k, v)
+    validate_training_config(cfg)
     out.mkdir(parents=True,exist_ok=True)
     dev = device(cfg['device'])
     seed_all(cfg['seed'])
     tr, va = loader(root,'train',cfg,True), loader(root,'val',cfg)
     if resume:
         model, state = load(resume,dev)
-        for k in ('size','batch','seed','obj','box','cls','lr','weight_decay','pretrained'):
-            if cfg[k] != state['config'][k]:
-                raise ValueError('Resume configuration mismatch: '+k)
+        mismatch = resume_mismatch(cfg,state['config'])
+        if mismatch:
+            raise ValueError('Resume configuration mismatch: '+mismatch)
     else:
         model = MultiTaskDetector(pretrained=cfg['pretrained']).to(dev)
     params = model.parameters()
@@ -29,10 +49,16 @@ def train(cfg, root, out, resume=None):
         params = [dict(params=model.backbone.parameters(),lr=cfg['lr']*.1),
                   dict(params=[v for k,v in model.named_parameters() if not k.startswith('backbone.')])]
     opt = torch.optim.AdamW(params,lr=cfg['lr'],weight_decay=cfg['weight_decay'])
-    schedule = torch.optim.lr_scheduler.StepLR(opt,step_size=7,gamma=.5)
+    schedule = make_scheduler(opt,cfg)
     scaler = torch.amp.GradScaler('cuda',enabled=cfg['amp'] and dev.type=='cuda',init_scale=1024)
+    ema = ModelEMA(model,cfg['ema_decay']) if cfg['ema_decay'] > 0 else None
     rows, start, best, stale = [], 0, -float('inf'), 0
     if resume:
+        if 'raw_model' in state:
+            model.load_state_dict(state['raw_model'])
+        if ema:
+            ema.module.load_state_dict(state['model'])
+            ema.updates = int(state.get('ema_updates',0))
         opt.load_state_dict(state['optimizer'])
         schedule.load_state_dict(state['scheduler'])
         if state['scaler'] and scaler.is_enabled():
@@ -41,10 +67,11 @@ def train(cfg, root, out, resume=None):
         del state
     dump(out/'config.json',cfg)
     dump(out/'mapping.json',dict(mapping=MAPPING,names=NAMES))
+    eval_model = ema.module if ema else model
     for i in range(start+1,cfg['epochs']+1):
         seed_all(cfg['seed']+i)
-        a,_ = epoch(model,tr,cfg,dev,opt,scaler)
-        b,(metrics,_,_) = epoch(model,va,cfg,dev)
+        a,_ = epoch(model,tr,cfg,dev,opt,scaler,ema=ema)
+        b,(metrics,_,_) = epoch(eval_model,va,cfg,dev)
         row = dict(epoch=i,lr=opt.param_groups[-1]['lr'],map=metrics['map'],ap50=metrics['ap50'])
         for prefix, values in [('train_',a),('val_',b)]:
             row.update({prefix+k:v for k,v in values.items()})
@@ -53,10 +80,12 @@ def train(cfg, root, out, resume=None):
         schedule.step()
         improved = row['map'] > best
         best, stale = max(best,row['map']), 0 if improved else stale+1
-        checkpoint = dict(model=model.state_dict(),optimizer=opt.state_dict(),
-                          scheduler=schedule.state_dict(),scaler=scaler.state_dict(),
-                          mapping=MAPPING,names=NAMES,config=cfg,epoch=i,best=best,
-                          stale=stale,history=rows)
+        raw_model = model.state_dict()
+        checkpoint = dict(model=eval_model.state_dict() if ema else raw_model,
+                          raw_model=raw_model,ema_updates=ema.updates if ema else 0,
+                          optimizer=opt.state_dict(),scheduler=schedule.state_dict(),
+                          scaler=scaler.state_dict(),mapping=MAPPING,names=NAMES,
+                          config=cfg,epoch=i,best=best,stale=stale,history=rows)
         for name in (['last','best'] if improved else ['last']):
             torch.save(checkpoint,out/'pending.pt')
             (out/'pending.pt').replace(out/(name+'.pt'))

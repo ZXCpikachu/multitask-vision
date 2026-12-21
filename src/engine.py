@@ -32,7 +32,7 @@ def loader(root, split, cfg, train=False):
                       shuffle=train, num_workers=cfg['workers'], collate_fn=collate)
 
 
-def epoch(model, batches, cfg, dev, optimizer=None, scaler=None, threshold=.35):
+def epoch(model, batches, cfg, dev, optimizer=None, scaler=None, threshold=.35, ema=None):
     train = optimizer is not None
     model.train(train)
     metric = None if train else Metrics(threshold)
@@ -60,8 +60,22 @@ def epoch(model, batches, cfg, dev, optimizer=None, scaler=None, threshold=.35):
                 scaler.scale(loss).backward()
                 scaler.unscale_(optimizer)
                 torch.nn.utils.clip_grad_norm_(model.parameters(),cfg['clip'],error_if_nonfinite=True)
-                scaler.step(optimizer)
-                scaler.update()
+                if ema is None:
+                    scaler.step(optimizer)
+                    scaler.update()
+                else:
+                    stepped = False
+                    def mark(*_):
+                        nonlocal stepped
+                        stepped = True
+                    hook = optimizer.register_step_post_hook(mark)
+                    try:
+                        scaler.step(optimizer)
+                    finally:
+                        hook.remove()
+                    scaler.update()
+                    if stepped:
+                        ema.update(model)
             else:
                 metric.update(predict(outputs,metas,.001), original)
         sums += parts

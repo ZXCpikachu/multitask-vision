@@ -13,3 +13,6 @@ obj: 1.0
 box: 2.0
 cls: 1.0
 device: auto
+scheduler: step
+warmup_epochs: 0
+ema_decay: 0.0

@@ -1,0 +1,11 @@
+device: cuda
+size: 640
+batch: 4
+pretrained: true
+prefetch_targets: true
+epochs: 40
+patience: 10
+lr: 0.0003
+scheduler: cosine
+warmup_epochs: 3
+ema_decay: 0.999
